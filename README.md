@@ -1,4 +1,4 @@
-# 👨‍💻 Self-Directed Learning Web Application (MERN)
+# Self-Directed Learning Web Application (MERN)
 
 ![Dashboard Screenshot](./screenshots/dashboard.png)
 
@@ -16,19 +16,19 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
-1. [Tech Stack](#️-tech-stack)
-2. [Features](#️-features)
-3. [Quick Start](#️-quick-start)
-4. [Screenshots](#️-screenshots)
-5. [Deployment](#️-deployment)
-6. [Future Work](#️-future-work)
-7. [Useful Links](#️-useful-links)
+1. [Tech Stack](#tech-stack)
+2. [Features](#features)
+3. [Quick Start](#quick-start)
+4. [Screenshots](#screenshots)
+5. [Deployment](#deployment)
+6. [Future Work](#future-work)
+7. [Useful Links](#useful-links)
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 - **MongoDB** – NoSQL database for flexible, scalable data storage  
 - **Express.js** – Backend web framework for RESTful APIs  
@@ -41,37 +41,37 @@
 
 ---
 
-## ⚡️ Features
+## Features
 
-- 🔐 **User Authentication**  
+- **User Authentication**  
   Secure registration, login and logout using JWT tokens  
 
-- 🧠 **Readiness Assessment Quiz**  
+- **Readiness Assessment Quiz**  
   Initial quiz evaluates user level: Foundation → Beginner → Intermediate → Advanced  
 
-- 🎯 **Goal Setting**  
+- **Goal Setting**  
   Set learning goals with personal deadlines  
 
-- 📚 **Structured ML Content**  
+- **Structured ML Content**  
   Four levels of curated content with visuals and code snippets  
 
-- 📝 **Quizzes & Evaluation**  
+- **Quizzes & Evaluation**  
   Track understanding with quizzes and instant feedback  
 
-- 📊 **Progress Tracking**  
+- **Progress Tracking**  
   Visual progress bar and historical score tracking  
 
-- 🎓 **Certificate Generation**  
+- **Certificate Generation**  
   Auto-generate personalised certificates after course completion  
 
-- 📖 **Built-in User Guide**  
+- **Built-in User Guide**  
   Integrated help section for seamless onboarding  
 
 ---
 
-## 👌 Quick Start
+## Quick Start
 
-### 🛠️ Prerequisites
+### Prerequisites
 
 - [Node.js](https://nodejs.org/)
 - [MongoDB](https://www.mongodb.com/)
@@ -79,7 +79,7 @@
 
 ---
 
-### 🧰 Installation Instructions
+### Installation Instructions
 
 1. **Open the project directory**  
    Open the folder containing both `client` and `server` directories in your terminal (or Command Prompt on Windows).
@@ -125,7 +125,7 @@
 
 ---
 
-## 🖼️ Screenshots
+## Screenshots
 
 
 ![Goals Screenshot](./screenshots/goals.png)  
@@ -140,7 +140,7 @@
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 ### Deploy Frontend with [Vercel](https://vercel.com)
 
@@ -160,26 +160,26 @@
 
 ---
 
-## 🔮 Future Work
+## Future Work
 
-- 📹 **Video Content**  
+- **Video Content**  
   Embed tutorials and explanations for ML topics  
 
-- 💻 **Integrated Code Editor**  
+- **Integrated Code Editor**  
   Run Python and JS snippets directly in the app  
 
-- 👥 **Community Forums**  
+- **Community Forums**  
   Discussion boards for peer support and Q&A  
 
-- 🤖 **Personalized Learning Paths**  
+- **Personalized Learning Paths**  
   Smart suggestions based on user performance  
 
-- 🔗 **Social Integration**  
+- **Social Integration**  
   Link profiles with GitHub, LinkedIn for certification sharing  
 
 ---
 
-## 🔗 Useful Links
+## Useful Links
 
 - [React Documentation](https://reactjs.org/)
 - [Express.js Docs](https://expressjs.com/)
