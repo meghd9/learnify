@@ -1,4 +1,4 @@
-# Self-Directed Learning Web Application
+# Learnify
 
 ![Dashboard Screenshot](./screenshots/dashboard.png)
 
