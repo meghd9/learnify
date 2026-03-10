@@ -1,4 +1,4 @@
-# Self-Directed Learning Web Application (MERN)
+# Self-Directed Learning Web Application
 
 ![Dashboard Screenshot](./screenshots/dashboard.png)
 
