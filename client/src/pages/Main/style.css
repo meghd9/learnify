@@ -1,0 +1,112 @@
+.main {
+  min-height: calc(100vh - 132px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.main-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.main-copy,
+.main-highlight {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.main-copy {
+  padding: 44px;
+  background:
+    radial-gradient(circle at top right, rgba(244, 162, 97, 0.18), transparent 28%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.72));
+}
+
+.main-kicker {
+  display: inline-flex;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+  background: rgba(31, 111, 120, 0.1);
+}
+
+.main-copy h1 {
+  max-width: 10ch;
+  margin-bottom: 18px;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 0.96;
+}
+
+.flag-text {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+.main-highlight {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  align-content: end;
+  background:
+    linear-gradient(180deg, rgba(20, 33, 61, 0.06), rgba(31, 111, 120, 0.14)),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(247, 243, 238, 0.88));
+}
+
+.main-metric {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(20, 33, 61, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.main-metric span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+
+.main-metric strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: var(--heading);
+}
+
+.main-metric p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-copy {
+    padding: 32px 24px;
+  }
+}

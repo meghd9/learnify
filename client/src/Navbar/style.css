@@ -1,0 +1,70 @@
+.wrapper {
+    position: sticky;
+    top: 20px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 1320px;
+    margin: 0 auto 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-soft);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.navbar img {
+    cursor: pointer;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    padding: 8px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(31, 111, 120, 0.18), rgba(244, 162, 97, 0.2));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.navbar .custom-button {
+    min-width: 0;
+    padding-inline: 18px;
+}
+
+.side-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 720px) {
+    .wrapper {
+        top: 14px;
+        padding: 14px;
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navbar,
+    .side-wrapper {
+        justify-content: center;
+    }
+
+    .side-wrapper .custom-button,
+    .navbar .custom-button {
+        flex: 1 1 auto;
+    }
+}

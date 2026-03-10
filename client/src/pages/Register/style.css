@@ -1,0 +1,80 @@
+.register-container {
+    width: min(680px, 100%);
+    margin: 48px auto 0;
+    padding: 34px 30px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at top left, rgba(244, 162, 97, 0.16), transparent 32%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.register-container h2 {
+    margin-bottom: 24px;
+    font-size: 2rem;
+}
+
+.register-container form {
+    display: grid;
+    gap: 16px;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(20, 33, 61, 0.12);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: rgba(31, 111, 120, 0.45);
+    box-shadow: 0 0 0 4px rgba(31, 111, 120, 0.12);
+    transform: translateY(-1px);
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.half-width {
+    min-width: 0;
+}
+
+.register-container .custom-button {
+    width: 100%;
+    margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+    .register-container {
+        padding: 28px 18px;
+    }
+
+    .form-group-row {
+        grid-template-columns: 1fr;
+    }
+}

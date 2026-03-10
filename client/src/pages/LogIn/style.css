@@ -1,0 +1,60 @@
+.login-container {
+    width: min(520px, 100%);
+    margin: 64px auto 0;
+    padding: 34px 30px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at top right, rgba(31, 111, 120, 0.14), transparent 28%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.login-container h2 {
+    margin-bottom: 24px;
+    font-size: 2rem;
+}
+
+.login-container form {
+    display: grid;
+    gap: 16px;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(20, 33, 61, 0.12);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: rgba(31, 111, 120, 0.45);
+    box-shadow: 0 0 0 4px rgba(31, 111, 120, 0.12);
+    transform: translateY(-1px);
+}
+
+.login-container .custom-button {
+    width: 100%;
+    margin-top: 6px;
+}
