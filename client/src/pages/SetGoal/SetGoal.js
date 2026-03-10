@@ -45,6 +45,7 @@ const SetGoal = () => {
   const [editingGoalText, setEditingGoalText] = useState("");
   const [editingGoalDeadline, setEditingGoalDeadline] = useState("");
   const [editingGoalLevel, setEditingGoalLevel] = useState("");
+  const nextStepText = goals.length > 0 ? "Stay consistent" : "Add your first goal";
 
   /**
    * Effect hook to update localStorage whenever the goals state changes.
@@ -152,10 +153,10 @@ const SetGoal = () => {
           <div className="stat-card">
             <span className="stat-label">Active goals</span>
             <strong>{goals.length}</strong>
-            <span className="stat-subtitle">Next step</span>
-            <p className="stat-text">
-              {goals.length > 0 ? "Stay consistent" : "Add your first goal"}
-            </p>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">Next step</span>
+            <p className="stat-text stat-text-large">{nextStepText}</p>
           </div>
         </div>
       </section>
@@ -289,7 +290,7 @@ const SetGoal = () => {
                         text="Edit"
                         onClick={() => editGoal(index)}
                         backgroundColor="#ead7cf"
-                        textColor="#874f3a"
+                        textColor="#ffffff"
                       />
                       <Button
                         type="button"

@@ -69,8 +69,13 @@ const Content = () => {
         <div className="sub-topic">
           <ul>
             {/* Foundation topic and its sub-topics */}
-            <li>
-              <span onClick={() => toggleTopic("foundation")}>Foundation</span>
+            <li className="topic-card">
+              <div
+                className="topic-header"
+                onClick={() => toggleTopic("foundation")}
+              >
+                <span>Foundation</span>
+              </div>
               {activeTopic === "foundation" && (
                 <ul>
                   <li onClick={() => displayContent("How Do I Get Started?")}>
@@ -85,8 +90,13 @@ const Content = () => {
             </li>
             
             {/* Beginner topic and its sub-topics */}
-            <li>
-              <span onClick={() => toggleTopic("beginner")}>Beginner</span>
+            <li className="topic-card">
+              <div
+                className="topic-header"
+                onClick={() => toggleTopic("beginner")}
+              >
+                <span>Beginner</span>
+              </div>
               {activeTopic === "beginner" && (
                 <ul>
                   <li onClick={() => displayContent("Python Skills")}>
@@ -101,8 +111,13 @@ const Content = () => {
             </li>
             
             {/* Intermediate topic and its sub-topics */}
-            <li>
-              <span onClick={() => toggleTopic("intermediate")}>Intermediate</span>
+            <li className="topic-card">
+              <div
+                className="topic-header"
+                onClick={() => toggleTopic("intermediate")}
+              >
+                <span>Intermediate</span>
+              </div>
               {activeTopic === "intermediate" && (
                 <ul>
                   <li onClick={() => displayContent("Code ML Algorithms")}>
@@ -114,8 +129,13 @@ const Content = () => {
             </li>
             
             {/* Advance topic and its sub-topics */}
-            <li>
-              <span onClick={() => toggleTopic("advance")}>Advance</span>
+            <li className="topic-card">
+              <div
+                className="topic-header"
+                onClick={() => toggleTopic("advance")}
+              >
+                <span>Advance</span>
+              </div>
               {activeTopic === "advance" && (
                 <ul>
                   <li onClick={() => displayContent("Natural Language (Text)")}>

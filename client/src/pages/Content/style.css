@@ -52,6 +52,13 @@
   background: rgba(255, 255, 255, 0.78);
 }
 
+.topic-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
 #c1 span {
   display: inline-flex;
   align-items: center;
@@ -141,6 +148,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 #c2 > div > h1:first-child {
