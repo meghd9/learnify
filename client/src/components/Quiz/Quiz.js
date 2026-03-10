@@ -132,6 +132,15 @@ const Quiz = ({ level }) => {
 
   // Destructure current question, choices, and correctAnswer
   const { question, choices, correctAnswer } = questions[activeQuestion] || {};
+  const totalQuestions = questions.length;
+  const scorePercent = totalQuestions
+    ? Math.round((result.correctAnswers / totalQuestions) * 100)
+    : 0;
+  const passedQuiz = result.score > 5;
+  const levelTitle =
+    level === "assessment"
+      ? "Assessment"
+      : `${level.charAt(0).toUpperCase()}${level.slice(1)} module`;
 
   /**
    * Handles the event when the "Next" button is clicked.
@@ -261,25 +270,28 @@ const Quiz = ({ level }) => {
           {/* Display result based on quiz level */}
           {level === "assessment" ? (
             <div className="assessment-result">
-              <h3>Congratulations!</h3>
+              <div className="result-hero result-hero-centered">
+                <span className="result-kicker">Assessment complete</span>
+                <h3>Congratulations!</h3>
+              </div>
               {/* Show different messages based on the score */}
               {result.score < 10 ? (
-                <p>
+                <p className="result-summary-text">
                   You have completed the assessment! Your knowledge level is
                   foundation.
                 </p>
               ) : result.score < 20 ? (
-                <p>
+                <p className="result-summary-text">
                   You have completed the assessment! Your knowledge level is
                   beginner.
                 </p>
               ) : result.score < 30 ? (
-                <p>
+                <p className="result-summary-text">
                   You have completed the assessment! Your knowledge level is
                   intermediate.
                 </p>
               ) : (
-                <p>
+                <p className="result-summary-text">
                   You have completed the assessment! Your knowledge level is
                   advance.
                 </p>
@@ -291,35 +303,49 @@ const Quiz = ({ level }) => {
               />
             </div>
           ) : (
-            <div>
-              <h3>Result</h3>
-              {/* Display detailed result information */}
-              <p>
-                Total Question: <span>{questions.length}</span>
-              </p>
-              <p>
-                Total Score:<span> {result.score}</span>
-              </p>
-              <p>
-                Correct Answers:<span> {result.correctAnswers}</span>
-              </p>
-              <p>
-                Wrong Answers:<span> {result.wrongAnswers}</span>
-              </p>
+            <div className="module-result">
+              <div className="result-hero">
+                <div>
+                  <span className="result-kicker">{levelTitle}</span>
+                  <h3>{passedQuiz ? "Strong finish." : "Keep building momentum."}</h3>
+                  <p className="result-summary-text">
+                    {passedQuiz
+                      ? "You cleared this quiz and your module progress has been recorded."
+                      : "You did not pass this quiz yet, so progress has not been recorded this round."}
+                  </p>
+                </div>
+                <div className={`result-badge ${passedQuiz ? "is-pass" : "is-fail"}`}>
+                  <span className="result-badge-value">{scorePercent}%</span>
+                  <span className="result-badge-label">
+                    {passedQuiz ? "Passed" : "Try again"}
+                  </span>
+                </div>
+              </div>
 
-              {/* Display pass or fail message based on the score */}
-              {/* {result.score > 65 ? (    // Original code */}
-              {result.score > 5 ? (    
-                <div style={{ color: "green" }}>
-                  Congratulations! You have passed the test. Your progress has
-                  been successfully recorded.
+              <div className="result-stats">
+                <div className="result-stat-card">
+                  <span className="result-stat-label">Questions</span>
+                  <strong>{totalQuestions}</strong>
                 </div>
-              ) : (
-                <div style={{ color: "red" }}>
-                  Oops! It looks like you didn't pass this time. Keep trying!
-                  Your progress won't be recorded.
+                <div className="result-stat-card">
+                  <span className="result-stat-label">Score</span>
+                  <strong>{result.score}</strong>
                 </div>
-              )}
+                <div className="result-stat-card">
+                  <span className="result-stat-label">Correct</span>
+                  <strong>{result.correctAnswers}</strong>
+                </div>
+                <div className="result-stat-card">
+                  <span className="result-stat-label">Wrong</span>
+                  <strong>{result.wrongAnswers}</strong>
+                </div>
+              </div>
+
+              <div className={`result-message ${passedQuiz ? "is-pass" : "is-fail"}`}>
+                {passedQuiz
+                  ? "Progress recorded successfully. Continue to the next topic when you are ready."
+                  : "Review the module content, then retake the quiz for a stronger result."}
+              </div>
             </div>
           )}
         </div>

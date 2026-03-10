@@ -201,17 +201,19 @@
 }
 
 .result {
-  background: rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(circle at top right, rgba(95, 165, 141, 0.18), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 246, 242, 0.96) 100%);
   border: 1px solid var(--line);
-  border-radius: 28px;
-  padding: 36px 28px;
-  box-shadow: var(--shadow-soft);
+  border-radius: 32px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
 }
 
 .result h3 {
-  font-size: 28px;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
   letter-spacing: 0.02em;
-  text-align: center;
   color: var(--heading);
 }
 
@@ -229,7 +231,132 @@
 .assessment-result {
   color: black;
   text-align: center;
-  padding: 16px;
+  padding: 12px;
+}
+
+.module-result {
+  display: grid;
+  gap: 24px;
+}
+
+.result-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.result-hero-centered {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.result-kicker {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(31, 111, 120, 0.1);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.result-summary-text {
+  margin: 12px 0 0;
+  max-width: 42rem;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.result-badge {
+  min-width: 150px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(20, 33, 61, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.result-badge.is-pass {
+  border-color: rgba(60, 140, 90, 0.22);
+}
+
+.result-badge.is-fail {
+  border-color: rgba(191, 74, 74, 0.18);
+}
+
+.result-badge-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--heading);
+}
+
+.result-badge-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.result-stat-card {
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(20, 33, 61, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.result-stat-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.result-stat-card strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--heading);
+}
+
+.result-message {
+  padding: 18px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.result-message.is-pass {
+  color: #226540;
+  background: rgba(193, 232, 208, 0.55);
+  border: 1px solid rgba(60, 140, 90, 0.22);
+}
+
+.result-message.is-fail {
+  color: #9a3939;
+  background: rgba(245, 204, 204, 0.55);
+  border: 1px solid rgba(191, 74, 74, 0.18);
 }
 
 @media (max-width: 640px) {
@@ -274,5 +401,24 @@
 
   .quiz-container button {
     justify-content: center;
+  }
+
+  .result {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .result-hero {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .result-badge {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .result-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
