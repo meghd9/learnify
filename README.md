@@ -82,46 +82,47 @@
 ### Installation Instructions
 
 1. **Open the project directory**  
-   Open the folder containing both `client` and `server` directories in your terminal (or Command Prompt on Windows).
+   Make sure your terminal is in the root folder that contains both `client` and `server`.
 
-2. **Set up the server (backend) files**
+2. **Install backend dependencies**
    ```bash
    cd server
    npm install
    ```
-   This will install all necessary dependencies for the backend.
 
-3. **Set up the client (frontend) files**
-   - Open a new terminal window or tab, or navigate back to the root folder.
+3. **Install frontend dependencies**
    ```bash
-   cd client
+   cd ../client
    npm install
    ```
-   This installs all required dependencies for the frontend.
 
-4. **Verify Installation**
-   - Make sure `node_modules` folders exist in both the `client` and `server` directories.
-   - This indicates that the packages have been successfully installed.
-
-5. **Start the backend server**
+4. **Return to the project root**
    ```bash
-   cd server
+   cd ..
+   ```
+
+5. **Start the full app**
+   ```bash
    npm run dev
    ```
+   This starts both the backend and frontend from the root folder.
 
-6. **Start the frontend server**
-   ```bash
-   cd client
-   npm start
-   ```
-   This launches the React development server.
+6. **Open the app**
+   Visit [http://localhost:3000](http://localhost:3000) if the browser does not open automatically.
 
-7. **Check the application**
-   - The app should automatically open in your default web browser.
-   - If it doesn’t, visit: [http://localhost:3000](http://localhost:3000)
+### Run Services Separately
 
-8. **Running both servers simultaneously**
-   - With both frontend and backend running, the application should be fully functional, and the client should communicate seamlessly with the server.
+If you want to start each service manually:
+
+```bash
+cd server
+npm run dev
+```
+
+```bash
+cd client
+npm start
+```
 
 ---
 
