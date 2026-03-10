@@ -7,8 +7,8 @@
 
 .quiz-shell {
   background:
-    radial-gradient(circle at top right, rgba(244, 162, 97, 0.24), transparent 32%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 243, 238, 0.94) 100%);
+    radial-gradient(circle at top right, rgba(95, 165, 141, 0.24), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 246, 242, 0.94) 100%);
   border: 1px solid var(--line);
   border-radius: 32px;
   padding: 32px;
@@ -111,7 +111,7 @@
 
 .quiz-options li:hover {
   transform: translateY(-2px);
-  border-color: rgba(135, 79, 58, 0.28);
+  border-color: rgba(31, 111, 120, 0.28);
   box-shadow: var(--shadow-soft);
 }
 

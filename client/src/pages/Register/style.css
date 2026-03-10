@@ -6,7 +6,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-xl);
     background:
-      radial-gradient(circle at top left, rgba(244, 162, 97, 0.16), transparent 32%),
+      radial-gradient(circle at top left, rgba(95, 165, 141, 0.16), transparent 32%),
       linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
     box-shadow: var(--shadow);
     backdrop-filter: blur(12px);

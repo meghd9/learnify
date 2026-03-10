@@ -109,8 +109,8 @@
   padding: 32px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at top, rgba(244, 162, 97, 0.14), transparent 32%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 243, 238, 0.9));
+    radial-gradient(circle at top, rgba(95, 165, 141, 0.14), transparent 32%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(238, 246, 242, 0.9));
 }
 
 .start-journey h1 {

@@ -15,23 +15,10 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at top, rgba(244, 162, 97, 0.16), transparent 34%),
+    radial-gradient(circle at top, rgba(95, 165, 141, 0.16), transparent 34%),
     linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
-}
-
-.welcome-kicker {
-  display: inline-flex;
-  margin-bottom: 16px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(31, 111, 120, 0.1);
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
 }
 
 .welcome-panel h1 {

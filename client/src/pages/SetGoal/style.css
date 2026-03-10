@@ -23,7 +23,7 @@
 .set-goal-copy {
   padding: 28px 32px;
   background:
-    radial-gradient(circle at top right, rgba(244, 162, 97, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(95, 165, 141, 0.18), transparent 32%),
     linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.78));
   border: 1px solid var(--line);
   box-shadow: var(--shadow);

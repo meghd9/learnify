@@ -27,7 +27,6 @@ const Welcome = () => {
   return (
     <div className="welcome">
       <div className="welcome-panel">
-        <span className="welcome-kicker">Ready to learn</span>
         <h1>Welcome to the course.</h1>
         <p className="text-intro">
           Take an assessment readiness quiz, set learning goals or start the course right away

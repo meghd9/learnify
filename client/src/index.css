@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
-  --bg: #f3efe7;
+  --bg: #edf4f1;
   --bg-soft: rgba(255, 255, 255, 0.62);
   --surface: rgba(255, 255, 255, 0.84);
   --surface-strong: #ffffff;
-  --surface-muted: #f7f3ee;
+  --surface-muted: #eef6f2;
   --text: #1f2937;
   --text-soft: #5b6474;
   --heading: #14213d;
@@ -14,8 +14,8 @@
   --shadow-soft: 0 14px 34px rgba(20, 33, 61, 0.08);
   --primary: #1f6f78;
   --primary-strong: #15545c;
-  --secondary: #f4a261;
-  --accent: #e76f51;
+  --secondary: #5fa58d;
+  --accent: #4c9380;
   --success: #3a7d44;
   --danger: #c04545;
   --radius-xl: 32px;
@@ -41,9 +41,9 @@ body {
   font-family: "Plus Jakarta Sans", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(244, 162, 97, 0.24), transparent 28%),
+    radial-gradient(circle at top left, rgba(95, 165, 141, 0.2), transparent 30%),
     radial-gradient(circle at top right, rgba(31, 111, 120, 0.16), transparent 34%),
-    linear-gradient(180deg, #faf7f2 0%, #eef3f5 52%, #f7f0e9 100%);
+    linear-gradient(180deg, #f4fbf8 0%, #edf4f1 50%, #e6f0ec 100%);
   background-attachment: fixed;
 }
 
