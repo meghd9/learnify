@@ -1,0 +1,9 @@
+{
+  "name": "self-directed-learning",
+  "private": true,
+  "scripts": {
+    "client": "npm start --prefix client",
+    "server": "npm run dev --prefix server",
+    "dev": "./scripts/dev.sh"
+  }
+}
