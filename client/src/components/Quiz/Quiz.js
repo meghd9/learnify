@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom"; // Importing useNavigate for nav
 import "./style.css"; // Importing CSS for styling
 import Button from "../../components/Button/Button"; // Importing a custom Button component
 import config from "../../config/Apiconfig"; // Importing configuration for API base URL
+import { getAuthPayload } from "../../utils/auth";
 
 /**
  * Quiz component for displaying quizzes based on the selected level.
@@ -50,48 +51,39 @@ const Quiz = ({ level }) => {
    * Sends a PUT request to update the progress in the database.
    */
   const progressResult = useCallback(async () => {
-    // Retrieve token from local storage
-    const token = localStorage.getItem("token");
-    // Decode the token to get user ID
-    const decoded = JSON.parse(atob(token.split(".")[1]));
-
-    // Check if progress has already been updated
-    if (progressUpdated) {
+    if (level === "assessment" || progressUpdated || result.score < 5) {
       return;
     }
 
-    // Initialize updateData to store the progress update
+    const decoded = getAuthPayload();
+    if (!decoded?.userId || !config.baseURL) {
+      return;
+    }
+
     let updateData = {};
 
-    // Determine the progress update based on the level and score
-    // if (result.score >= 65) {    // Original code
-      if (result.score >= 5) {        // For demonstration
-      switch (level) {
-        case "foundation":
-          updateData = { "progress.foundation": 25 };
-          break;
-        case "beginner":
-          updateData = { "progress.beginner": 25 };
-          break;
-        case "intermediate":
-          updateData = { "progress.intermediate": 25 };
-          break;
-        case "advance":
-          updateData = { "progress.advance": 25 };
-          break;
-        default:
-          return;
-      }
+    switch (level) {
+      case "foundation":
+        updateData = { "progress.foundation": 25 };
+        break;
+      case "beginner":
+        updateData = { "progress.beginner": 25 };
+        break;
+      case "intermediate":
+        updateData = { "progress.intermediate": 25 };
+        break;
+      case "advance":
+        updateData = { "progress.advance": 25 };
+        break;
+      default:
+        return;
+    }
 
-      try {
-        // Send PUT request to update the user's progress
-        await axios.put(`${config.baseURL}/${decoded.userId}`, updateData);
-        // Mark progress as updated to avoid duplicate updates
-        setProgressUpdated(true);
-      } catch (error) {
-        // Log any error that occurs during the progress update
-        console.error("Error updating progress:", error);
-      }
+    try {
+      await axios.put(`${config.baseURL}/${decoded.userId}`, updateData);
+      setProgressUpdated(true);
+    } catch (error) {
+      console.error("Error updating progress:", error);
     }
   }, [level, progressUpdated, result.score]);
 
@@ -208,7 +200,7 @@ const Quiz = ({ level }) => {
           <div className="quiz-progress">
             {/* Display the current question number and total number of questions */}
             <div className="quiz-progress-copy">
-              <span className="quiz-kicker">Assessment quiz</span>
+              <span className="quiz-kicker">{level === "assessment" ? "Assessment quiz" : `${level} quiz`}</span>
               <div>
                 <span className="active-question-no">
                   {addLeadingZero(activeQuestion + 1)}

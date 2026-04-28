@@ -14,7 +14,8 @@ const Advance = ({ topic }) => {
       <h1>{topic}</h1>
 
       {/* Check if the topic is 'Natural Language Processing' */}
-      {topic === "Natural Language Processing" && (
+      {(topic === "Natural Language Processing" ||
+        topic === "Natural Language (Text)") && (
         <div>
           {/* Main heading for the section on Natural Language Processing */}
           <h2>Natural Language Processing (NLP)</h2>

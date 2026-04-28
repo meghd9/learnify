@@ -1,76 +1,66 @@
-import * as React from 'react'; // Import React and its hooks
-import { styled } from '@mui/material/styles'; // Import the styled utility from Material-UI for custom component styling
-import Stack from '@mui/material/Stack'; // Import the Stack component from Material-UI for vertical or horizontal layout
-import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress'; // Import LinearProgress and its classes for progress bar
-import axios from 'axios'; // Import axios for making HTTP requests
-import config from '../../config/Apiconfig'; // Import API configuration settings
+import * as React from "react";
+import { styled } from "@mui/material/styles";
+import Stack from "@mui/material/Stack";
+import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
+import axios from "axios";
+import config from "../../config/Apiconfig";
+import { getAuthPayload } from "../../utils/auth";
 
-/**
- * Custom styled LinearProgress component.
- *
- * This styled component customizes the appearance of the Material-UI LinearProgress component,
- * including height, width, border radius, and colors based on the theme mode.
- */
 const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
-  height: 10, // Set the height of the progress bar
-  width: 200, // Set the width of the progress bar
-  borderRadius: 10, // Round the corners of the progress bar container
-  border: '2px solid #874f3a', // Set the border of the progress bar
+  height: 12,
+  width: "100%",
+  borderRadius: 999,
+  border: "1px solid rgba(31, 111, 120, 0.18)",
 
-  // Background color for the progress bar container based on light or dark mode
   [`&.${linearProgressClasses.colorPrimary}`]: {
-    backgroundColor: theme.palette.grey[theme.palette.mode === 'light' ? 200 : 800],
+    backgroundColor: theme.palette.grey[theme.palette.mode === "light" ? 200 : 800],
   },
-  // Color and styling for the progress bar itself based on light or dark mode
   [`& .${linearProgressClasses.bar}`]: {
-    borderRadius: 5, // Round the corners of the progress bar
-    backgroundColor: theme.palette.mode === 'light' ? '#874f3a' : '#E53935', // Color for the bar based on theme mode
+    borderRadius: 999,
+    background:
+      theme.palette.mode === "light"
+        ? "linear-gradient(90deg, #1f6f78 0%, #5fa58d 100%)"
+        : "#5fa58d",
   },
 }));
 
-/**
- * Progress Component
- *
- * This component displays a progress bar that reflects the user's progress in a specific context,
- * such as a quiz or course. The progress value is fetched from an API and displayed using the
- * Material-UI LinearProgress component.
- *
- * @component
- * @example
- * return (
- *   <Progress />
- * )
- */
 const Progress = () => {
-    const [data, setData] = React.useState(0); // State to store the user's progress value
+  const [data, setData] = React.useState(0);
 
-    // useEffect hook to fetch progress data when the component mounts or the data state changes
-    React.useEffect(() => {
-        getValue(); // Call the getValue function to fetch and update progress
-    }, [data]); // Dependency array includes data to trigger re-fetching if data changes
+  React.useEffect(() => {
+    let ignore = false;
 
-    /**
-     * getValue Function
-     *
-     * This function retrieves the user's progress by making an API call to the backend.
-     * The retrieved progress value is then stored in the component's state.
-     *
-     * @async
-     * @function
-     * @returns {Promise<void>}
-     */
     const getValue = async () => {
-      const token = localStorage.getItem('token'); // Retrieve the JWT token from local storage
-      const decoded = JSON.parse(atob(token.split(".")[1])); // Decode the JWT token to extract the user's ID
-      const response = await axios.get(`${config.baseURL}/${decoded.userId}`); // Make a GET request to retrieve the user's progress
-      setData(response.data.data.progress.total); // Update the state with the user's progress
-    }
+      const payload = getAuthPayload();
+
+      if (!payload?.userId || !config.baseURL) {
+        return;
+      }
+
+      try {
+        const response = await axios.get(`${config.baseURL}/${payload.userId}`);
+        if (!ignore) {
+          setData(response.data?.data?.progress?.total ?? 0);
+        }
+      } catch (error) {
+        if (!ignore) {
+          setData(0);
+        }
+      }
+    };
+
+    getValue();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
-    <Stack spacing={2} sx={{ flexGrow: 1 }}> {/* Stack component for flexible layout and spacing */}
-      <BorderLinearProgress variant="determinate" value={data} /> {/* Render the custom styled progress bar with the user's progress */}
+    <Stack spacing={2} sx={{ flexGrow: 1, width: "100%" }}>
+      <BorderLinearProgress variant="determinate" value={data} />
     </Stack>
   );
-}
+};
 
-export default Progress; // Export the Progress component as the default export
+export default Progress;

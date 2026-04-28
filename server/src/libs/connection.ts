@@ -21,18 +21,14 @@ import config from '../config/config'; // Importing configuration settings for t
  */
 const ConnectDataBase = async (): Promise<void> => {
     try {
-        // Retrieve the MongoDB URI from the configuration settings
         const mongoUri = config.mongoUri;
-
-        // Connect to MongoDB using the URI
-        await mongoose.connect(mongoUri);
-
-        // Log a success message if the connection is established
+        await mongoose.connect(mongoUri, {
+            serverSelectionTimeoutMS: 5000,
+        });
         console.log('MongoDB has been connected successfully!');
-        
     } catch (error) {
-        // Log an error message if the connection fails
-        console.error('Error connecting to MongoDB:', error); // Use console.error for better error visibility
+        console.error('Error connecting to MongoDB:', error);
+        throw error;
     }
 }
 

@@ -6,6 +6,15 @@ import jwt from 'jsonwebtoken'; // Creating and verifying JWTs for authenticatio
 import User from "../model/user-model"; // The User model for database operations
 import config from '../config/config'; // Configuration settings, including secrets and app settings
 
+const isDuplicateKeyError = (error: unknown): error is { code: number } =>
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    (error as { code: number }).code === 11000;
+
+const isValidationError = (error: unknown): boolean =>
+    error instanceof Error && error.name === 'ValidationError';
+
 /**
  * Controller function to handle GET requests for fetching all users.
  *
@@ -209,8 +218,10 @@ async function registerUserController(req: Request, res: Response): Promise<Resp
             });
         }
 
+        const normalizedUsername = String(username).trim().toLowerCase();
+
         // Check if a user with the provided username already exists
-        const existingUser = await User.findOne({ username });
+        const existingUser = await User.findOne({ username: normalizedUsername });
         if (existingUser) {
             return res.status(400).json({
                 success: false, // Indicates failure to register due to username conflict
@@ -224,10 +235,10 @@ async function registerUserController(req: Request, res: Response): Promise<Resp
         // Create a new user instance with the provided and generated details
         const user = new User({
             id: uuidv4(), // Generate a unique ID for the new user
-            name,
-            age,
-            phone,
-            username,
+            name: String(name).trim(),
+            age: Number(age),
+            phone: String(phone).trim(),
+            username: normalizedUsername,
             password: hashPassword,
             progress: {
                 foundation: 0,
@@ -244,22 +255,36 @@ async function registerUserController(req: Request, res: Response): Promise<Resp
         
         // Save the new user to the database
         await user.save();
+        const { password: _password, ...userResponse } = user.toObject();
 
         // Return a success response with the created user's data
         return res.status(201).json({
             success: true, // Indicates successful registration
             message: 'User has been successfully registered', // Success message
-            data: user, // The newly created user object
+            data: userResponse, // The newly created user object
         });
     } catch (error) {
         // Log the error for debugging purposes
         console.error('Error registering user:', error);
+
+        if (isDuplicateKeyError(error)) {
+            return res.status(409).json({
+                success: false,
+                message: 'Username already exists. Please login',
+            });
+        }
+
+        if (isValidationError(error)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please complete all the required fields.',
+            });
+        }
         
         // Return a 500 status with an error message and details
         return res.status(500).json({
             success: false, // Indicates failure to register
             message: 'Unable to create the user', // Error message
-            data: error, // Error details (consider omitting in production)
         });
     }
 }
@@ -318,7 +343,7 @@ async function loginUserController(req: Request, res: Response): Promise<Respons
         }
 
         // Find the user in the database by username
-        const user = await User.findOne({ username });
+        const user = await User.findOne({ username: String(username).trim().toLowerCase() });
         if (!user) {
             return res.status(404).json({
                 success: false, // Indicates that the user was not found

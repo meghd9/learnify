@@ -58,3 +58,18 @@
     width: 100%;
     margin-top: 6px;
 }
+
+.form-message {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-message-error {
+    color: #9a3939;
+    background: rgba(245, 204, 204, 0.58);
+    border: 1px solid rgba(191, 74, 74, 0.18);
+}

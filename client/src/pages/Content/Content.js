@@ -20,6 +20,33 @@ import Button from "../../components/Button/Button";
  */
 
 const Content = () => {
+  const modules = [
+    {
+      id: "foundation",
+      label: "Foundation",
+      description: "First steps, learning flow, and a quick knowledge check.",
+      topics: ["How Do I Get Started?", "Step-by-Step Process", "Quiz"],
+    },
+    {
+      id: "beginner",
+      label: "Beginner",
+      description: "Core Python skills and the main machine learning concepts.",
+      topics: ["Python Skills", "Understand ML Algorithms", "Quiz"],
+    },
+    {
+      id: "intermediate",
+      label: "Intermediate",
+      description: "Move from theory into implementation and algorithm design.",
+      topics: ["Code ML Algorithms", "Quiz"],
+    },
+    {
+      id: "advance",
+      label: "Advance",
+      description: "Explore applied tracks like NLP and computer vision.",
+      topics: ["Natural Language (Text)", "Computer Vision", "Quiz"],
+    },
+  ];
+
   // State to track the currently active topic, initially set to null.
   const [activeTopic, setActiveTopic] = useState(null);
   
@@ -61,93 +88,59 @@ const Content = () => {
     setContentParagraph(content);
   };
 
+  const activeModule = modules.find((module) => module.id === activeTopic);
+
   return (
     <div className="content">
       {/* Left section with topics and progress */}
       <div id="c1">
-        <h1>Topic</h1>
+        <div className="content-sidebar-header">
+          <p className="content-eyebrow">Study material</p>
+          <h1>Choose a learning track</h1>
+          <p className="content-sidebar-copy">
+            Open a module, pick a lesson, and continue where you left off.
+          </p>
+        </div>
         <div className="sub-topic">
           <ul>
-            {/* Foundation topic and its sub-topics */}
-            <li className="topic-card">
-              <div
-                className="topic-header"
-                onClick={() => toggleTopic("foundation")}
+            {modules.map((module) => (
+              <li
+                key={module.id}
+                className={`topic-card ${
+                  activeTopic === module.id ? "topic-card-active" : ""
+                }`}
               >
-                <span>Foundation</span>
-              </div>
-              {activeTopic === "foundation" && (
-                <ul>
-                  <li onClick={() => displayContent("How Do I Get Started?")}>
-                    How Do I Get Started?
-                  </li>
-                  <li onClick={() => displayContent("Step-by-Step Process")}>
-                    Step-by-Step Process
-                  </li>
-                  <li onClick={() => displayContent("Quiz")}>Quiz</li>
-                </ul>
-              )}
-            </li>
-            
-            {/* Beginner topic and its sub-topics */}
-            <li className="topic-card">
-              <div
-                className="topic-header"
-                onClick={() => toggleTopic("beginner")}
-              >
-                <span>Beginner</span>
-              </div>
-              {activeTopic === "beginner" && (
-                <ul>
-                  <li onClick={() => displayContent("Python Skills")}>
-                    Python Skills
-                  </li>
-                  <li onClick={() => displayContent("Understand ML Algorithms")}>
-                    Understand ML Algorithms
-                  </li>
-                  <li onClick={() => displayContent("Quiz")}>Quiz</li>
-                </ul>
-              )}
-            </li>
-            
-            {/* Intermediate topic and its sub-topics */}
-            <li className="topic-card">
-              <div
-                className="topic-header"
-                onClick={() => toggleTopic("intermediate")}
-              >
-                <span>Intermediate</span>
-              </div>
-              {activeTopic === "intermediate" && (
-                <ul>
-                  <li onClick={() => displayContent("Code ML Algorithms")}>
-                    Code ML Algorithms
-                  </li>
-                  <li onClick={() => displayContent("Quiz")}>Quiz</li>
-                </ul>
-              )}
-            </li>
-            
-            {/* Advance topic and its sub-topics */}
-            <li className="topic-card">
-              <div
-                className="topic-header"
-                onClick={() => toggleTopic("advance")}
-              >
-                <span>Advance</span>
-              </div>
-              {activeTopic === "advance" && (
-                <ul>
-                  <li onClick={() => displayContent("Natural Language (Text)")}>
-                    Natural Language (Text)
-                  </li>
-                  <li onClick={() => displayContent("Computer Vision")}>
-                    Computer Vision
-                  </li>
-                  <li onClick={() => displayContent("Quiz")}>Quiz</li>
-                </ul>
-              )}
-            </li>
+                <button
+                  type="button"
+                  className="topic-header"
+                  onClick={() => toggleTopic(module.id)}
+                >
+                  <div>
+                    <p className="topic-kicker">Module</p>
+                    <span>{module.label}</span>
+                  </div>
+                  <strong>{module.topics.length} items</strong>
+                </button>
+                <p className="topic-description">{module.description}</p>
+                {activeTopic === module.id && (
+                  <ul>
+                    {module.topics.map((topic) => (
+                      <li key={topic}>
+                        <button
+                          type="button"
+                          className={
+                            contentParagraph === topic ? "subtopic-active" : ""
+                          }
+                          onClick={() => displayContent(topic)}
+                        >
+                          {topic}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
         
@@ -169,16 +162,30 @@ const Content = () => {
       <div id="c2">
         {activeTopic === null ? (
           <div className="start-journey">
-            <h1>START LEARNING</h1>
-            <h2>Click on the modules to dive into the journey!</h2>
+            <div className="start-journey-panel">
+              <p className="content-eyebrow">Your roadmap</p>
+              <h1>Start learning</h1>
+              <h2>Pick a module on the left to open curated study material.</h2>
+            </div>
           </div>
         ) : (
-          <>
+          <div className="lesson-shell">
+            <div className="lesson-shell-header">
+              <div>
+                <p className="content-eyebrow">
+                  {activeModule?.label || "Module"}
+                </p>
+                <h2>{contentParagraph || "Select a lesson"}</h2>
+              </div>
+              {contentParagraph && (
+                <span className="lesson-status">Ready to study</span>
+              )}
+            </div>
             {activeTopic === "foundation" && <Foundation topic={contentParagraph} />}
             {activeTopic === "beginner" && <Beginner topic={contentParagraph} />}
             {activeTopic === "intermediate" && <Intermediate topic={contentParagraph} />}
             {activeTopic === "advance" && <Advance topic={contentParagraph} />}
-          </>
+          </div>
         )}
       </div>
     </div>

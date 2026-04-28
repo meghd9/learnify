@@ -40,6 +40,18 @@
   transform: translateY(0);
 }
 
+.custom-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+  box-shadow: none;
+}
+
+.custom-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 .custom-button:focus-visible {
   outline: none;
   box-shadow: 0 0 0 4px rgba(31, 111, 120, 0.16), 0 18px 32px rgba(31, 111, 120, 0.26);

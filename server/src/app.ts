@@ -73,8 +73,17 @@ app.use('/user', userRouter); // Registering the user router to handle routes st
  * 
  * @function
  */
-app.listen(PORT, () => {
-    console.log(`App is working on PORT ${PORT}`); // Log a message to indicate the server is running
-    ConnectDataBase(); // Call the function to connect to the database
-});
+const startServer = async (): Promise<void> => {
+    try {
+        await ConnectDataBase();
+        app.listen(PORT, () => {
+            console.log(`App is working on PORT ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Unable to start server:', error);
+        process.exit(1);
+    }
+};
+
+startServer();
 

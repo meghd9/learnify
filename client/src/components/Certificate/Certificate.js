@@ -6,6 +6,7 @@ import axios from 'axios'; // Import axios for making HTTP requests
 import { useNavigate } from "react-router-dom"; // Importing useNavigate hook for navigation
 import './style.css'; // Import the CSS file for styling
 import config from '../../config/Apiconfig'; // Import the API configuration
+import { getAuthPayload } from '../../utils/auth';
 
 /**
  * Certificate Component
@@ -19,6 +20,7 @@ const Certificate = () => {
   // Declare state variables
   const [name, setName] = useState(''); // Store the user's name
   const [eligible, setEligible] = useState(0); // Store the user's progress (0-100%)
+  const [isLoading, setIsLoading] = useState(true);
 
   // Hook for programmatic navigation
   const navigate = useNavigate();
@@ -38,8 +40,8 @@ const Certificate = () => {
    * This hook is used to call the getName function when the component mounts or when the name changes.
    */
   useEffect(() => {
-    getName(); // Call getName function when the component mounts or when the name changes
-  }, [name]);
+    getName();
+  }, []);
 
   /**
    * getName Function
@@ -52,12 +54,20 @@ const Certificate = () => {
    * @returns {Promise<void>}
    */
   const getName = async () => {
-    const token = localStorage.getItem('token'); // Get the token from local storage
-    const decoded = JSON.parse(atob(token.split(".")[1])); // Decode the JWT token to extract user data
-    const response = await axios.get(`${config.baseURL}/${decoded.userId}`); // Make an API call to get user data
-    console.log('response.data.data', response.data.data.progress.total); // Log the progress value for debugging
-    setName(response.data.data.name); // Update the name state with the retrieved name
-    setEligible(response.data.data.progress.total); // Update the eligible state with the progress value
+    const decoded = getAuthPayload();
+
+    if (!decoded?.userId || !config.baseURL) {
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      const response = await axios.get(`${config.baseURL}/${decoded.userId}`);
+      setName(response.data?.data?.name || '');
+      setEligible(response.data?.data?.progress?.total ?? 0);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   /**
@@ -88,7 +98,11 @@ const Certificate = () => {
 
   return (
     <>
-      {eligible === 100 ? ( // Check if the user is eligible for the certificate
+      {isLoading ? (
+        <div className='wrap'>
+          <h1>Loading your certificate status...</h1>
+        </div>
+      ) : eligible === 100 ? ( // Check if the user is eligible for the certificate
         <div className='container'>
           <div className='certificate'> {/* Certificate container */}
             <img src={certificate} alt='Certificate' className='certificate-image' /> {/* Certificate image */}

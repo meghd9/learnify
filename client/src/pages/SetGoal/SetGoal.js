@@ -290,12 +290,13 @@ const SetGoal = () => {
                         text="Edit"
                         onClick={() => editGoal(index)}
                         backgroundColor="#ead7cf"
-                        textColor="#ffffff"
+                        textColor="#874f3a"
                       />
                       <Button
                         type="button"
                         text="Delete"
                         onClick={() => deleteGoal(index)}
+                        backgroundColor="#c04545"
                       />
                     </div>
                   </div>
