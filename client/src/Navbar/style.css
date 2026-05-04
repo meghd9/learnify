@@ -1,70 +1,178 @@
-.wrapper {
-    position: sticky;
-    top: 20px;
+.site-header {
+    position: relative;
     z-index: 20;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    max-width: 1320px;
-    margin: 0 auto 24px;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(18px);
-    box-shadow: var(--shadow-soft);
+    padding: 28px 0 18px;
 }
 
-.navbar {
-    display: flex;
+.site-header-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+}
+
+.brand-button {
+    display: inline-flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
-}
-
-.navbar img {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--heading);
+    font: inherit;
     cursor: pointer;
 }
 
-.logo {
-    width: 56px;
-    height: 56px;
-    padding: 8px;
-    border-radius: 18px;
-    background: linear-gradient(145deg, rgba(31, 111, 120, 0.18), rgba(95, 165, 141, 0.22));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--heading);
 }
 
-.navbar .custom-button {
+.brand-mark svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 2.7;
+}
+
+.brand-name {
+    font-family: var(--display-font);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--heading);
+}
+
+.primary-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     min-width: 0;
-    padding-inline: 18px;
 }
 
-.side-wrapper {
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    color: var(--text-soft);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--heading);
+    background: var(--bg-soft);
+}
+
+.nav-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px;
+    gap: 18px;
 }
 
-@media (max-width: 720px) {
-    .wrapper {
-        top: 14px;
-        padding: 14px;
-        border-radius: 28px;
-        flex-direction: column;
+.nav-text-button,
+.nav-pill-button {
+    min-height: 42px;
+    border: 0;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-text-button {
+    padding: 0;
+    background: transparent;
+    color: var(--heading);
+}
+
+.nav-pill-button {
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    background: var(--heading);
+    color: #ffffff;
+}
+
+.nav-text-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.nav-pill-button:hover {
+    background: #252525;
+}
+
+.brand-button:focus-visible,
+.nav-link:focus-visible,
+.nav-text-button:focus-visible,
+.nav-pill-button:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.18);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        padding-top: 22px;
+    }
+
+    .site-header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+    }
+
+    .primary-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+    }
+
+    .primary-nav::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-header-inner {
+        grid-template-columns: 1fr;
         align-items: stretch;
     }
 
-    .navbar,
-    .side-wrapper {
+    .brand-button,
+    .nav-actions {
         justify-content: center;
     }
 
-    .side-wrapper .custom-button,
-    .navbar .custom-button {
-        flex: 1 1 auto;
+    .primary-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    .nav-link {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .brand-name {
+        font-size: 36px;
     }
 }

@@ -1,0 +1,15 @@
+.student-shell {
+    min-height: calc(100vh - 28px);
+    display: flex;
+    flex-direction: column;
+}
+
+.student-shell-main {
+    flex: 1 0 auto;
+}
+
+@media (max-width: 640px) {
+    .student-shell {
+        min-height: calc(100vh - 20px);
+    }
+}

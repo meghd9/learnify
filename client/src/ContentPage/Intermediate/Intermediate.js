@@ -72,7 +72,7 @@ const Intermediate = ({ topic }) => {
 
       {/* Check if the topic is 'Quiz' and render the Quiz component */}
       {topic === "Quiz" && (
-        <div>
+        <div className="lesson-quiz">
           <Quiz level="intermediate" />
         </div>
       )}

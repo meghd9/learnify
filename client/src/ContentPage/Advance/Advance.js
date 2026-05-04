@@ -118,7 +118,7 @@ const Advance = ({ topic }) => {
 
       {/* Check if the topic is 'Quiz' */}
       {topic === "Quiz" && (
-        <div>
+        <div className="lesson-quiz">
           <Quiz level="advance" />
         </div>
       )}

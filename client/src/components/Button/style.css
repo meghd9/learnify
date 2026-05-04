@@ -1,6 +1,5 @@
 .custom-button {
   position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8,51 +7,82 @@
   min-height: 48px;
   padding: 12px 22px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 14px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  letter-spacing: 0;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 16px 28px rgba(31, 111, 120, 0.22);
+  box-shadow: none;
   text-align: center;
   width: auto;
+  white-space: nowrap;
 }
 
 .custom-button::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 50%);
-  pointer-events: none;
+  content: none;
 }
 
 .custom-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 32px rgba(31, 111, 120, 0.26);
+  background: var(--primary-strong);
+  box-shadow: none;
 }
 
 .custom-button:active {
-  transform: translateY(0);
+  box-shadow: none;
+  transform: translateY(1px);
 }
 
 .custom-button:disabled {
   cursor: not-allowed;
   opacity: 0.58;
-  transform: none;
   box-shadow: none;
 }
 
 .custom-button:disabled:hover {
-  transform: none;
+  background: var(--primary);
   box-shadow: none;
 }
 
 .custom-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(31, 111, 120, 0.16), 0 18px 32px rgba(31, 111, 120, 0.26);
+  outline: 3px solid rgba(0, 0, 0, 0.18);
+  outline-offset: 2px;
+}
+
+.custom-button-secondary,
+.custom-button-ghost {
+  background: #ffffff;
+  color: var(--heading);
+  border-color: var(--heading);
+  box-shadow: none;
+}
+
+.custom-button-secondary:hover,
+.custom-button-ghost:hover {
+  background: var(--heading);
+  color: #ffffff;
+  border-color: var(--heading);
+  box-shadow: none;
+}
+
+.custom-button-quiet {
+  background: var(--primary-soft);
+  color: var(--heading);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.custom-button-quiet:hover {
+  background: #ebe8e1;
+  color: var(--heading);
+  box-shadow: none;
+}
+
+.button-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
 }

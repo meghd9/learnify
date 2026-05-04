@@ -1,9 +1,8 @@
 import React from "react";
 import "./style.css";
-import img from "../assets/Images/logo.png";
-import Button from "../components/Button/Button";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { isAuthenticated } from "../utils/auth";
+import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -26,23 +25,58 @@ const Navbar = () => {
     navigate("/");
   };
 
+  const primaryLinks = loggedIn
+    ? [
+        { label: "Dashboard", path: "/welcome" },
+        { label: "Lessons", path: "/content" },
+        { label: "Goals", path: "/goal" },
+        { label: "Assessment", path: "/assessment-quiz" },
+      ]
+    : [
+        { label: "Home", path: "/" },
+        { label: "About", path: "/about" },
+      ];
+
   return (
-    <div className='wrapper'>
-      <div className='navbar'>
-        <img className='logo' src={img} alt='Logo' onClick={handleHomePage} />
-        <Button text="LEARNIFY" onClick={handleHomePage} />
+    <header className="site-header">
+      <div className="site-header-inner">
+        <button className="brand-button" type="button" onClick={handleHomePage}>
+          <span className="brand-mark" aria-hidden="true">
+            <MenuRoundedIcon />
+          </span>
+          <span className="brand-name">learnify</span>
+        </button>
+
+        <nav className="primary-nav" aria-label="Primary navigation">
+          {primaryLinks.map((link) => (
+            <NavLink
+              className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}
+              key={link.path}
+              to={link.path}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          {loggedIn ? (
+            <button className="nav-text-button" type="button" onClick={handleLogout}>
+              Log out
+            </button>
+          ) : (
+            <>
+              <button className="nav-text-button" type="button" onClick={handleLogin}>
+                Sign in
+              </button>
+              <button className="nav-pill-button" type="button" onClick={handleRegister}>
+                Get started
+              </button>
+            </>
+          )}
+        </div>
       </div>
-      <div className='side-wrapper'>
-        {loggedIn ? (
-          <Button text="Logout" onClick={handleLogout} />
-        ) : (
-          <>
-            <Button text="Login" onClick={handleLogin} />
-            <Button text="Register" onClick={handleRegister} />
-          </>
-        )}
-      </div>
-    </div>
+    </header>
   );
 };
 

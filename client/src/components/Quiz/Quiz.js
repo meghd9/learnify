@@ -129,10 +129,6 @@ const Quiz = ({ level }) => {
     ? Math.round((result.correctAnswers / totalQuestions) * 100)
     : 0;
   const passedQuiz = result.score > 5;
-  const levelTitle =
-    level === "assessment"
-      ? "Assessment"
-      : `${level.charAt(0).toUpperCase()}${level.slice(1)} module`;
 
   /**
    * Handles the event when the "Next" button is clicked.
@@ -200,7 +196,6 @@ const Quiz = ({ level }) => {
           <div className="quiz-progress">
             {/* Display the current question number and total number of questions */}
             <div className="quiz-progress-copy">
-              <span className="quiz-kicker">{level === "assessment" ? "Assessment quiz" : `${level} quiz`}</span>
               <div>
                 <span className="active-question-no">
                   {addLeadingZero(activeQuestion + 1)}
@@ -227,23 +222,27 @@ const Quiz = ({ level }) => {
           <ul className="quiz-options">
             {/* Render each choice as a list item */}
             {choices.map((answer, index) => (
-              <li
-                onClick={() => onAnswerSelected(answer, index)}
-                key={answer}
-                className={[
-                  selectedAnswerIndex === index ? "selected-answer" : "",
-                  showAnswerFeedback && answer === correctAnswer ? "correct-answer" : "",
-                  showAnswerFeedback &&
-                  answer === selectedAnswerValue &&
-                  answer !== correctAnswer
-                    ? "wrong-answer"
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                <span className="option-marker">{String.fromCharCode(65 + index)}</span>
-                <span className="option-text">{answer}</span>
+              <li key={answer}>
+                <button
+                  type="button"
+                  onClick={() => onAnswerSelected(answer, index)}
+                  disabled={showAnswerFeedback}
+                  className={[
+                    "quiz-option",
+                    selectedAnswerIndex === index ? "selected-answer" : "",
+                    showAnswerFeedback && answer === correctAnswer ? "correct-answer" : "",
+                    showAnswerFeedback &&
+                    answer === selectedAnswerValue &&
+                    answer !== correctAnswer
+                      ? "wrong-answer"
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                >
+                  <span className="option-marker">{String.fromCharCode(65 + index)}</span>
+                  <span className="option-text">{answer}</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -263,7 +262,6 @@ const Quiz = ({ level }) => {
           {level === "assessment" ? (
             <div className="assessment-result">
               <div className="result-hero result-hero-centered">
-                <span className="result-kicker">Assessment complete</span>
                 <h3>Congratulations!</h3>
               </div>
               {/* Show different messages based on the score */}
@@ -298,7 +296,6 @@ const Quiz = ({ level }) => {
             <div className="module-result">
               <div className="result-hero">
                 <div>
-                  <span className="result-kicker">{levelTitle}</span>
                   <h3>{passedQuiz ? "Strong finish." : "Keep building momentum."}</h3>
                   <p className="result-summary-text">
                     {passedQuiz

@@ -10,17 +10,17 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   height: 12,
   width: "100%",
   borderRadius: 999,
-  border: "1px solid rgba(31, 111, 120, 0.18)",
+  border: "1px solid rgba(255, 255, 255, 0.16)",
 
   [`&.${linearProgressClasses.colorPrimary}`]: {
-    backgroundColor: theme.palette.grey[theme.palette.mode === "light" ? 200 : 800],
+    backgroundColor: "rgba(255, 255, 255, 0.14)",
   },
   [`& .${linearProgressClasses.bar}`]: {
     borderRadius: 999,
     background:
       theme.palette.mode === "light"
-        ? "linear-gradient(90deg, #1f6f78 0%, #5fa58d 100%)"
-        : "#5fa58d",
+        ? "linear-gradient(90deg, #f0c75e 0%, #ffffff 100%)"
+        : "#f0c75e",
   },
 }));
 

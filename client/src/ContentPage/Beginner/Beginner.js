@@ -27,6 +27,25 @@ const Beginner = ({ topic }) => {
       {topic === "Python Skills" && (
         <div>
           <h2>Python Skills for Machine Learning</h2>
+          <p>
+            A reliable ML workflow depends on a small set of Python skills used
+            repeatedly: loading data, shaping arrays, writing clear functions,
+            and reading results without guessing.
+          </p>
+          <ul>
+            <li>
+              <strong>Data handling:</strong> Work comfortably with lists,
+              dictionaries, tables, and missing values.
+            </li>
+            <li>
+              <strong>Numerical thinking:</strong> Practice arrays, averages,
+              distributions, and simple visual checks.
+            </li>
+            <li>
+              <strong>Experiment structure:</strong> Keep notebooks readable,
+              name variables clearly, and separate training data from test data.
+            </li>
+          </ul>
         </div>
       )}
 
@@ -184,7 +203,7 @@ const Beginner = ({ topic }) => {
 
       {/* Check if the topic is 'Quiz' */}
       {topic === "Quiz" && (
-        <div>
+        <div className="lesson-quiz">
           <Quiz level="beginner" />
         </div>
       )}

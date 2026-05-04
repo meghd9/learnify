@@ -1,19 +1,19 @@
 .container {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 16px 0 40px;
+  padding: 16px 0 42px;
   display: grid;
   place-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .certificate {
   position: relative;
-  width: min(100%, 860px);
+  width: min(100%, 900px);
   aspect-ratio: 16 / 11;
-  padding: 18px;
+  padding: 14px;
   border-radius: var(--radius-xl);
-  background: rgba(255, 255, 255, 0.82);
+  background: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }
@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: calc(var(--radius-xl) - 10px);
+  border-radius: var(--radius-sm);
 }
 
 .name {
@@ -33,7 +33,7 @@
   color: #1a1a1a;
   text-align: center;
   width: 100%;
-  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-size: 20px;
   font-weight: bold;
 }
 
@@ -43,27 +43,42 @@
 }
 
 .wrap {
-  width: min(720px, 100%);
-  margin: 64px auto 0;
-  padding: 36px 30px;
+  width: min(760px, 100%);
+  margin: 54px auto 0;
+  padding: 34px;
   text-align: center;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at top left, rgba(95, 165, 141, 0.16), transparent 32%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.74));
+    radial-gradient(ellipse at 28% 34%, rgba(47, 134, 255, 0.14), transparent 34%),
+    radial-gradient(ellipse at 76% 60%, rgba(240, 199, 94, 0.18), transparent 38%),
+    rgba(255, 255, 255, 0.94);
   box-shadow: var(--shadow);
 }
 
 .wrap h1 {
   margin-bottom: 12px;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: 34px;
+  line-height: 1.14;
+  font-weight: 800;
 }
 
 .wrap p {
   color: var(--text-soft);
+  max-width: 58ch;
+  margin: 0 auto;
 }
 
 .back {
-  margin-top: 18px;
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 26px 18px;
+  }
+
+  .wrap h1 {
+    font-size: 28px;
+  }
 }

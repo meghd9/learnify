@@ -4,6 +4,7 @@ import "./style.css";
 import Button from "../../components/Button/Button";
 import { useNavigate } from "react-router-dom";
 import config from "../../config/Apiconfig";
+import PersonAddAltRoundedIcon from "@mui/icons-material/PersonAddAltRounded";
 
 const Register = () => {
     const [name, setName] = useState("");
@@ -55,72 +56,80 @@ const Register = () => {
     };
 
     return (
-        <div className="register-container">
-            <h2>Register</h2>
-            <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                    <label>Full Name</label>
-                    <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Email</label>
-                    <input
-                        type="email"
-                        value={username}
-                        onChange={(e) => setUserName(e.target.value)}
-                        required
-                    />
-                </div>
-                <div className="form-group-row">
-                    <div className="form-group half-width">
-                        <label>Phone</label>
+        <div className="register-page">
+            <aside className="register-side">
+                <h1>Create your course workspace.</h1>
+                <p>Set up an account to save goals, module progress, quiz results, and certificate eligibility.</p>
+            </aside>
+            <div className="register-container">
+                <h2>Register</h2>
+                <p className="auth-intro">Add your details to start the guided ML path.</p>
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label>Full Name</label>
                         <input
                             type="text"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
                             required
                         />
                     </div>
-                    <div className="form-group half-width">
-                        <label>Age</label>
+                    <div className="form-group">
+                        <label>Email</label>
                         <input
-                            type="number"
-                            value={age}
-                            onChange={(e) => setAge(e.target.value)}
+                            type="email"
+                            value={username}
+                            onChange={(e) => setUserName(e.target.value)}
                             required
                         />
                     </div>
-                </div>
-                <div className="form-group">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
+                    <div className="form-group-row">
+                        <div className="form-group half-width">
+                            <label>Phone</label>
+                            <input
+                                type="text"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <div className="form-group half-width">
+                            <label>Age</label>
+                            <input
+                                type="number"
+                                value={age}
+                                onChange={(e) => setAge(e.target.value)}
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Confirm Password</label>
+                        <input
+                            type="password"
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+                    {formError && <p className="form-message form-message-error">{formError}</p>}
+                    <Button
+                        type="submit"
+                        text={isSubmitting ? "Creating account..." : "Register"}
+                        disabled={isSubmitting}
+                        icon={PersonAddAltRoundedIcon}
                     />
-                </div>
-                <div className="form-group">
-                    <label>Confirm Password</label>
-                    <input
-                        type="password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                    />
-                </div>
-                {formError && <p className="form-message form-message-error">{formError}</p>}
-                <Button
-                    type="submit"
-                    text={isSubmitting ? "Creating account..." : "Register"}
-                    disabled={isSubmitting}
-                />
-            </form>
+                </form>
+            </div>
         </div>
     );
 };

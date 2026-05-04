@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom"; // Importing useNavigate hook fo
 import './style.css'; // Import the CSS file for styling
 import config from '../../config/Apiconfig'; // Import the API configuration
 import { getAuthPayload } from '../../utils/auth';
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 
 /**
  * Certificate Component
@@ -110,14 +112,14 @@ const Certificate = () => {
               <h1>{name}</h1> {/* Display the user's name on the certificate */}
             </div>
           </div>
-          <Button text="Download" onClick={generatePDF} /> {/* Button to trigger PDF generation and download */}
+          <Button text="Download" onClick={generatePDF} icon={DownloadRoundedIcon} /> {/* Button to trigger PDF generation and download */}
         </div>
       ) : ( 
         <div className='wrap'>
           <h1>Please complete all tests in the Quiz section to get your certificate.</h1> {/* Message for ineligible users */}
           <p>To unlock your certificate, you need to score 100% by completing all the tests available in the Quiz section. Keep up the hard work!</p>
           <div className="back">
-            <Button type="button" text="Back" onClick={() => handleNavigation("/content")}/> {/* Button to go back to the previous page */}
+            <Button type="button" text="Back" onClick={() => handleNavigation("/content")} variant="secondary" icon={ArrowBackRoundedIcon}/> {/* Button to go back to the previous page */}
           </div>
         </div>
       )}

@@ -1,68 +1,54 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "../../components/Button/Button";
+import AddRoundedIcon from "@mui/icons-material/AddRounded";
+import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
+import EditRoundedIcon from "@mui/icons-material/EditRounded";
+import RadioButtonUncheckedRoundedIcon from "@mui/icons-material/RadioButtonUncheckedRounded";
+import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
+import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 import "./style.css";
 
-/**
- * Component for setting and managing learning goals.
- * Allows users to add new goals, specify their levels and deadlines, and delete existing goals.
- * The goals are stored in localStorage to persist across page reloads.
- * 
- * @component
- */
+const levelOptions = ["Foundation", "Beginner", "Intermediate", "Advanced"];
+const deadlineOptions = [1, 2, 3, 4, 5];
+
+const formatDeadline = (deadline) => {
+  const weeks = Number(deadline);
+
+  if (!weeks) {
+    return "No deadline";
+  }
+
+  return `${weeks} week${weeks === 1 ? "" : "s"}`;
+};
+
 const SetGoal = () => {
-  /**
-   * State variable for storing the list of goals.
-   * Initializes from localStorage or sets to an empty array if no goals are found.
-   * 
-   * @type {Array<{ text: string, progress: number, deadline: number | null, level: string | null }>}
-   */
   const [goals, setGoals] = useState(() => {
     const storedGoals = localStorage.getItem("goals");
     return storedGoals ? JSON.parse(storedGoals) : [];
   });
-
-  /**
-   * State variable for the new goal input.
-   * 
-   * @type {string}
-   */
   const [newGoal, setNewGoal] = useState("");
-
-  /**
-   * State variable for the deadline input.
-   * 
-   * @type {string}
-   */
   const [deadline, setDeadline] = useState("");
-
-  /**
-   * State variable for the level input.
-   * 
-   * @type {string}
-   */
   const [level, setLevel] = useState("");
   const [editingGoalIndex, setEditingGoalIndex] = useState(null);
   const [editingGoalText, setEditingGoalText] = useState("");
   const [editingGoalDeadline, setEditingGoalDeadline] = useState("");
   const [editingGoalLevel, setEditingGoalLevel] = useState("");
-  const nextStepText = goals.length > 0 ? "Stay consistent" : "Add your first goal";
 
-  /**
-   * Effect hook to update localStorage whenever the goals state changes.
-   * 
-   * @function
-   * @param {Array<{ text: string, progress: number, deadline: number | null, level: string | null }>} goals - The current list of goals.
-   */
+  const completedGoals = useMemo(
+    () => goals.filter((goal) => Number(goal.progress) >= 100).length,
+    [goals]
+  );
+  const completionRate = goals.length
+    ? Math.round((completedGoals / goals.length) * 100)
+    : 0;
+
   useEffect(() => {
     localStorage.setItem("goals", JSON.stringify(goals));
   }, [goals]);
 
-  /**
-   * Function to add a new goal to the list.
-   * Resets input fields after adding the goal.
-   * 
-   * @function
-   */
   const resetForm = () => {
     setNewGoal("");
     setDeadline("");
@@ -74,29 +60,22 @@ const SetGoal = () => {
       return;
     }
 
-    const updatedGoals = [
-      ...goals,
+    setGoals((currentGoals) => [
+      ...currentGoals,
       {
+        id: Date.now(),
         text: newGoal.trim(),
         progress: 0,
         deadline: deadline || null,
         level: level || null,
       },
-    ];
-
-    setGoals(updatedGoals);
+    ]);
     resetForm();
   };
 
-  /**
-   * Function to delete a goal by its index.
-   * 
-   * @function
-   * @param {number} index - The index of the goal to be deleted.
-   */
   const deleteGoal = (index) => {
-    const updatedGoals = goals.filter((_, i) => i !== index);
-    setGoals(updatedGoals);
+    setGoals((currentGoals) => currentGoals.filter((_, goalIndex) => goalIndex !== index));
+
     if (editingGoalIndex === index) {
       cancelEdit();
     } else if (editingGoalIndex !== null && editingGoalIndex > index) {
@@ -124,188 +103,256 @@ const SetGoal = () => {
       return;
     }
 
-    const updatedGoals = goals.map((goal, goalIndex) =>
-      goalIndex === index
-        ? {
-            ...goal,
-            text: editingGoalText.trim(),
-            deadline: editingGoalDeadline || null,
-            level: editingGoalLevel || null,
-          }
-        : goal
+    setGoals((currentGoals) =>
+      currentGoals.map((goal, goalIndex) =>
+        goalIndex === index
+          ? {
+              ...goal,
+              text: editingGoalText.trim(),
+              deadline: editingGoalDeadline || null,
+              level: editingGoalLevel || null,
+            }
+          : goal
+      )
     );
-
-    setGoals(updatedGoals);
     cancelEdit();
+  };
+
+  const toggleGoalStatus = (index) => {
+    setGoals((currentGoals) =>
+      currentGoals.map((goal, goalIndex) =>
+        goalIndex === index
+          ? {
+              ...goal,
+              progress: Number(goal.progress) >= 100 ? 0 : 100,
+            }
+          : goal
+      )
+    );
   };
 
   return (
     <div className="set-goal-page">
-      <section className="set-goal-hero">
-        <div className="set-goal-copy">
-          <h1>Set Goals</h1>
-          <p className="set-goal-subtitle">
-            Organize your next milestones with a focused plan that matches your
-            current level and deadline.
+      <section className="goal-hero">
+        <div className="goal-hero-copy">
+          <h1>Plan your learning sprint</h1>
+          <p>
+            Turn the machine learning path into focused milestones you can
+            finish, adjust, and keep visible while you study.
           </p>
         </div>
-        <div className="set-goal-stats">
-          <div className="stat-card">
-            <span className="stat-label">Active goals</span>
-            <strong>{goals.length}</strong>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Next step</span>
-            <p className="stat-text stat-text-large">{nextStepText}</p>
-          </div>
-        </div>
       </section>
 
-      <section className="set-goal-panel">
-        <div className="panel-header">
-          <h2>Create a new goal</h2>
-          <p>Keep it specific so it is easier to complete.</p>
-        </div>
+      <div className="goal-workspace">
+        <section className="goal-composer" aria-labelledby="create-goal-title">
+          <div className="goal-section-heading">
+            <h2 id="create-goal-title">Create a goal</h2>
+            <p>Keep the milestone concrete, choose the level, and set a short deadline.</p>
+          </div>
 
-        <div className="input-group">
-          <input
-            type="text"
-            value={newGoal}
-            onChange={(e) => setNewGoal(e.target.value)}
-            placeholder="Enter a learning goal"
-          />
-          <select value={level} onChange={(e) => setLevel(e.target.value)}>
-            <option value="" disabled>
-              Select level
-            </option>
-            <option value="Foundation">Foundation</option>
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advance">Advance</option>
-          </select>
-          <select
-            value={deadline}
-            onChange={(e) => setDeadline(Number(e.target.value))}
-          >
-            <option value="" disabled>
-              Select deadline
-            </option>
-            {[...Array(5).keys()].map((week) => (
-              <option key={week + 1} value={week + 1}>
-                {week + 1} week{week > 0 ? "s" : ""}
-              </option>
-            ))}
-          </select>
-          <Button
-            type="button"
-            text="Add Goal"
-            onClick={saveGoal}
-          />
-        </div>
-      </section>
+          <div className="goal-form-grid">
+            <label className="goal-field goal-field-wide">
+              <span>Goal</span>
+              <input
+                type="text"
+                value={newGoal}
+                onChange={(e) => setNewGoal(e.target.value)}
+                placeholder="Finish neural networks lesson"
+              />
+            </label>
 
-      <section className="goals-section">
-        <div className="panel-header">
-          <h2>Your goals</h2>
-          <p>{goals.length > 0 ? "Track what you are working toward." : "No goals added yet."}</p>
-        </div>
+            <label className="goal-field">
+              <span>Level</span>
+              <select value={level} onChange={(e) => setLevel(e.target.value)}>
+                <option value="">Choose level</option>
+                {levelOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-        <ul className="goals-list">
-          {goals.length === 0 ? (
-            <li className="empty-state">
-              <span className="empty-state-title">Your goal list is empty</span>
-              <span className="empty-state-text">
-                Add a learning goal, pick a level, and set a deadline to get started.
-              </span>
-            </li>
-          ) : (
-            goals.map((goal, index) => (
-              <li key={index} className="goal-item">
-                {editingGoalIndex === index ? (
-                  <div className="goal-edit">
-                    <div className="goal-edit-fields">
-                      <input
-                        type="text"
-                        value={editingGoalText}
-                        onChange={(e) => setEditingGoalText(e.target.value)}
-                        placeholder="Enter a learning goal"
-                      />
-                      <select
-                        value={editingGoalLevel}
-                        onChange={(e) => setEditingGoalLevel(e.target.value)}
-                      >
-                        <option value="" disabled>
-                          Select level
-                        </option>
-                        <option value="Foundation">Foundation</option>
-                        <option value="Beginner">Beginner</option>
-                        <option value="Intermediate">Intermediate</option>
-                        <option value="Advance">Advance</option>
-                      </select>
-                      <select
-                        value={editingGoalDeadline}
-                        onChange={(e) => setEditingGoalDeadline(Number(e.target.value))}
-                      >
-                        <option value="" disabled>
-                          Select deadline
-                        </option>
-                        {[...Array(5).keys()].map((week) => (
-                          <option key={week + 1} value={week + 1}>
-                            {week + 1} week{week > 0 ? "s" : ""}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="goal-actions">
-                      <Button
-                        type="button"
-                        text="Save"
-                        onClick={() => saveEditedGoal(index)}
-                      />
-                      <Button
-                        type="button"
-                        text="Cancel"
-                        onClick={cancelEdit}
-                        backgroundColor="#ead7cf"
-                        textColor="#874f3a"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="goal-view">
-                    <div className="goal-details">
-                      <span className="goal-text">{goal.text}</span>
-                      <div className="goal-meta">
-                        {goal.level && <span className="goal-pill">{goal.level}</span>}
-                        {goal.deadline && (
-                          <span className="goal-pill">
-                            {goal.deadline} week{goal.deadline > 1 ? "s" : ""}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="goal-actions">
-                      <Button
-                        type="button"
-                        text="Edit"
-                        onClick={() => editGoal(index)}
-                        backgroundColor="#ead7cf"
-                        textColor="#874f3a"
-                      />
-                      <Button
-                        type="button"
-                        text="Delete"
-                        onClick={() => deleteGoal(index)}
-                        backgroundColor="#c04545"
-                      />
-                    </div>
-                  </div>
-                )}
+            <label className="goal-field">
+              <span>Deadline</span>
+              <select value={deadline} onChange={(e) => setDeadline(e.target.value)}>
+                <option value="">Choose deadline</option>
+                {deadlineOptions.map((week) => (
+                  <option key={week} value={week}>
+                    {formatDeadline(week)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <Button
+              type="button"
+              text="Add goal"
+              onClick={saveGoal}
+              disabled={!newGoal.trim()}
+              icon={AddRoundedIcon}
+            />
+          </div>
+        </section>
+
+        <section className="goals-board" aria-labelledby="goals-board-title">
+          <div className="goal-board-header">
+            <div className="goal-section-heading">
+              <h2 id="goals-board-title">Your goals</h2>
+              <p>
+                {goals.length > 0
+                  ? "Check off finished milestones or revise the next step."
+                  : "Add your first milestone to start building momentum."}
+              </p>
+            </div>
+            <div className="goal-completion-meter" aria-label={`${completionRate}% complete`}>
+              <strong>{completionRate}%</strong>
+              <span>complete</span>
+            </div>
+          </div>
+
+          <ul className="goals-list">
+            {goals.length === 0 ? (
+              <li className="goal-empty">
+                <h3>No goals yet</h3>
+                <p>
+                  Add one focused milestone, then use this board to keep your next
+                  learning step visible.
+                </p>
               </li>
-            ))
-          )}
-        </ul>
-      </section>
+            ) : (
+              goals.map((goal, index) => {
+                const isComplete = Number(goal.progress) >= 100;
+
+                return (
+                  <li
+                    key={goal.id || index}
+                    className={`goal-card${isComplete ? " is-complete" : ""}`}
+                  >
+                    {editingGoalIndex === index ? (
+                      <div className="goal-edit">
+                        <div className="goal-edit-fields">
+                          <label className="goal-field goal-field-wide">
+                            <span>Goal</span>
+                            <input
+                              type="text"
+                              value={editingGoalText}
+                              onChange={(e) => setEditingGoalText(e.target.value)}
+                              placeholder="Enter a learning goal"
+                            />
+                          </label>
+
+                          <label className="goal-field">
+                            <span>Level</span>
+                            <select
+                              value={editingGoalLevel}
+                              onChange={(e) => setEditingGoalLevel(e.target.value)}
+                            >
+                              <option value="">Choose level</option>
+                              {levelOptions.map((option) => (
+                                <option key={option} value={option}>
+                                  {option}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+
+                          <label className="goal-field">
+                            <span>Deadline</span>
+                            <select
+                              value={editingGoalDeadline}
+                              onChange={(e) => setEditingGoalDeadline(e.target.value)}
+                            >
+                              <option value="">Choose deadline</option>
+                              {deadlineOptions.map((week) => (
+                                <option key={week} value={week}>
+                                  {formatDeadline(week)}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        </div>
+
+                        <div className="goal-actions">
+                          <Button
+                            type="button"
+                            text="Save"
+                            onClick={() => saveEditedGoal(index)}
+                            disabled={!editingGoalText.trim()}
+                            icon={SaveRoundedIcon}
+                          />
+                          <Button
+                            type="button"
+                            text="Cancel"
+                            onClick={cancelEdit}
+                            variant="secondary"
+                            icon={CloseRoundedIcon}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="goal-view">
+                        <button
+                          className="goal-toggle"
+                          type="button"
+                          onClick={() => toggleGoalStatus(index)}
+                          aria-label={isComplete ? "Mark goal active" : "Mark goal complete"}
+                          title={isComplete ? "Mark active" : "Mark complete"}
+                        >
+                          {isComplete ? (
+                            <CheckCircleRoundedIcon />
+                          ) : (
+                            <RadioButtonUncheckedRoundedIcon />
+                          )}
+                        </button>
+
+                        <div className="goal-card-main">
+                          <p className="goal-title">{goal.text}</p>
+                          <div className="goal-meta">
+                            {goal.level && (
+                              <span className="goal-meta-item">
+                                <SchoolRoundedIcon />
+                                {goal.level}
+                              </span>
+                            )}
+                            {goal.deadline && (
+                              <span className="goal-meta-item">
+                                <CalendarMonthRoundedIcon />
+                                {formatDeadline(goal.deadline)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="goal-icon-actions">
+                          <button
+                            type="button"
+                            className="goal-icon-button"
+                            onClick={() => editGoal(index)}
+                            aria-label="Edit goal"
+                            title="Edit goal"
+                          >
+                            <EditRoundedIcon />
+                          </button>
+                          <button
+                            type="button"
+                            className="goal-icon-button goal-icon-button-danger"
+                            onClick={() => deleteGoal(index)}
+                            aria-label="Delete goal"
+                            title="Delete goal"
+                          >
+                            <DeleteRoundedIcon />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              })
+            )}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 };

@@ -7,6 +7,11 @@ import Advance from "../../ContentPage/Advance/Advance";
 import Progress from "../../components/Progress/Progress";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/Button/Button";
+import EmojiObjectsRoundedIcon from "@mui/icons-material/EmojiObjectsRounded";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import DataObjectRoundedIcon from "@mui/icons-material/DataObjectRounded";
+import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
+import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 
 /**
  * Content Component
@@ -26,24 +31,32 @@ const Content = () => {
       label: "Foundation",
       description: "First steps, learning flow, and a quick knowledge check.",
       topics: ["How Do I Get Started?", "Step-by-Step Process", "Quiz"],
+      number: "01",
+      icon: EmojiObjectsRoundedIcon,
     },
     {
       id: "beginner",
       label: "Beginner",
       description: "Core Python skills and the main machine learning concepts.",
       topics: ["Python Skills", "Understand ML Algorithms", "Quiz"],
+      number: "02",
+      icon: CodeRoundedIcon,
     },
     {
       id: "intermediate",
       label: "Intermediate",
       description: "Move from theory into implementation and algorithm design.",
       topics: ["Code ML Algorithms", "Quiz"],
+      number: "03",
+      icon: DataObjectRoundedIcon,
     },
     {
       id: "advance",
       label: "Advance",
       description: "Explore applied tracks like NLP and computer vision.",
       topics: ["Natural Language (Text)", "Computer Vision", "Quiz"],
+      number: "04",
+      icon: AutoAwesomeRoundedIcon,
     },
   ];
 
@@ -88,14 +101,11 @@ const Content = () => {
     setContentParagraph(content);
   };
 
-  const activeModule = modules.find((module) => module.id === activeTopic);
-
   return (
     <div className="content">
       {/* Left section with topics and progress */}
       <div id="c1">
         <div className="content-sidebar-header">
-          <p className="content-eyebrow">Study material</p>
           <h1>Choose a learning track</h1>
           <p className="content-sidebar-copy">
             Open a module, pick a lesson, and continue where you left off.
@@ -103,7 +113,9 @@ const Content = () => {
         </div>
         <div className="sub-topic">
           <ul>
-            {modules.map((module) => (
+            {modules.map((module) => {
+              const Icon = module.icon;
+              return (
               <li
                 key={module.id}
                 className={`topic-card ${
@@ -114,9 +126,12 @@ const Content = () => {
                   type="button"
                   className="topic-header"
                   onClick={() => toggleTopic(module.id)}
+                  aria-expanded={activeTopic === module.id}
                 >
+                  <span className="topic-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
                   <div>
-                    <p className="topic-kicker">Module</p>
                     <span>{module.label}</span>
                   </div>
                   <strong>{module.topics.length} items</strong>
@@ -140,19 +155,24 @@ const Content = () => {
                   </ul>
                 )}
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
         
         {/* Progress section with a download button leading to the certificate page */}
         <div className="progress">
+          <div className="progress-heading">
+            <WorkspacePremiumRoundedIcon />
+            <span>Course progress</span>
+          </div>
           <Progress />
-          <p className="progress-bar-name">PROGRESS</p>
           <div className="download-button">
             <Button
               type="button"
               text="Certificate"
               onClick={() => navigate("/certificate")}
+              icon={WorkspacePremiumRoundedIcon}
             />
           </div>
         </div>
@@ -163,7 +183,6 @@ const Content = () => {
         {activeTopic === null ? (
           <div className="start-journey">
             <div className="start-journey-panel">
-              <p className="content-eyebrow">Your roadmap</p>
               <h1>Start learning</h1>
               <h2>Pick a module on the left to open curated study material.</h2>
             </div>
@@ -172,19 +191,22 @@ const Content = () => {
           <div className="lesson-shell">
             <div className="lesson-shell-header">
               <div>
-                <p className="content-eyebrow">
-                  {activeModule?.label || "Module"}
-                </p>
                 <h2>{contentParagraph || "Select a lesson"}</h2>
               </div>
-              {contentParagraph && (
-                <span className="lesson-status">Ready to study</span>
-              )}
             </div>
-            {activeTopic === "foundation" && <Foundation topic={contentParagraph} />}
-            {activeTopic === "beginner" && <Beginner topic={contentParagraph} />}
-            {activeTopic === "intermediate" && <Intermediate topic={contentParagraph} />}
-            {activeTopic === "advance" && <Advance topic={contentParagraph} />}
+            {!contentParagraph ? (
+              <div className="lesson-empty">
+                <h3>Select a lesson from the module list.</h3>
+                <p>The lesson content will appear here once you choose an item.</p>
+              </div>
+            ) : (
+              <>
+                {activeTopic === "foundation" && <Foundation topic={contentParagraph} />}
+                {activeTopic === "beginner" && <Beginner topic={contentParagraph} />}
+                {activeTopic === "intermediate" && <Intermediate topic={contentParagraph} />}
+                {activeTopic === "advance" && <Advance topic={contentParagraph} />}
+              </>
+            )}
           </div>
         )}
       </div>
